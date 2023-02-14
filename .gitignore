@@ -7,3 +7,4 @@ functions/server-render
 .idea
 docs.json
 .netlify/
+gen/
