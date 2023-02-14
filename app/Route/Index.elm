@@ -7,6 +7,8 @@ import Head
 import Head.Seo as Seo
 import Html
 import Html.Attributes as Attr
+import Html.Styled
+import Html.Styled.Attributes
 import Json.Decode as Decode
 import Pages.Msg
 import Pages.PageUrl exposing (PageUrl)
@@ -15,6 +17,9 @@ import Path
 import Route
 import RouteBuilder exposing (StatelessRoute, StaticPayload)
 import Shared
+import Tailwind.Breakpoints
+import Tailwind.Theme
+import Tailwind.Utilities
 import View exposing (View)
 
 
@@ -89,5 +94,13 @@ view maybeUrl sharedModel app =
             ]
         , Route.Blog__Slug_ { slug = "hello" }
             |> Route.link [] [ Html.text "My blog post" ]
+        , Html.Styled.toUnstyled <|
+            Html.Styled.div
+                [ Html.Styled.Attributes.css
+                    [ Tailwind.Breakpoints.md
+                        [ Tailwind.Utilities.text_color Tailwind.Theme.amber_100 ]
+                    ]
+                ]
+                [ Html.Styled.text "Colorful text" ]
         ]
     }
