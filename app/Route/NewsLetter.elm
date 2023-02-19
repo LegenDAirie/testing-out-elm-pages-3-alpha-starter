@@ -46,8 +46,12 @@ type alias RouteParams =
 
 route : RouteBuilder.StatefulRoute RouteParams Data ActionData Model Msg
 route =
-    RouteBuilder.buildNoState { view = view }
-        (RouteBuilder.serverRender { data = data, action = action, head = head })
+    RouteBuilder.serverRender
+        { data = data
+        , action = action
+        , head = head
+        }
+        |> RouteBuilder.buildNoState { view = view }
 
 
 type alias Data =
@@ -67,7 +71,9 @@ data :
                 (Server.Response.Response Data ErrorPage.ErrorPage)
             )
 data routeParams =
-    Server.Request.succeed (BackendTask.succeed (Server.Response.render {}))
+    Server.Response.render {}
+        |> BackendTask.succeed
+        |> Server.Request.succeed
 
 
 head : RouteBuilder.StaticPayload Data ActionData RouteParams -> List Head.Tag
@@ -104,20 +110,27 @@ action :
                 (Server.Response.Response ActionData ErrorPage.ErrorPage)
             )
 action routeParams =
-    Server.Request.map
-        (\formData ->
-            case formData of
-                ( response_1_0_1_0_0, parsedForm_1_1_0_1_0_0 ) ->
-                    BackendTask.map
-                        (\_ ->
-                            Server.Response.render
-                                { errors = response_1_0_1_0_0 }
-                        )
-                        (Pages.Script.log
-                            (Debug.toString parsedForm_1_1_0_1_0_0)
-                        )
-        )
-        (Server.Request.formData formHandlers)
+    Server.Request.formData formHandlers
+        |> Server.Request.map formDataToResponse
+
+
+formDataToResponse :
+    ( Form.Response String
+    , Result
+        { fields : List ( String, String )
+        , errors : Dict.Dict String (List String)
+        , clientErrors : Dict.Dict String (List String)
+        }
+        Action
+    )
+    ->
+        BackendTask.BackendTask
+            FatalError.FatalError
+            (Server.Response.Response ActionData ErrorPage.ErrorPage)
+formDataToResponse ( fatalError, parsedForm ) =
+    Debug.toString parsedForm
+        |> Pages.Script.log
+        |> BackendTask.map (\_ -> Server.Response.render { errors = fatalError })
 
 
 errorsView :
