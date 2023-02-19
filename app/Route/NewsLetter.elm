@@ -1,9 +1,10 @@
-module Route.NewsLetter exposing (ActionData, Data, Model, Msg, RouteParams, route)
+module Route.NewsLetter exposing (ActionData, Data, route, RouteParams, Msg, Model)
 
-{-| 
+{-|
+
 @docs ActionData, Data, route, RouteParams, Msg, Model
--}
 
+-}
 
 import BackendTask
 import Debug
@@ -35,8 +36,8 @@ type alias Model =
     {}
 
 
-type alias Msg
-    = ()
+type alias Msg =
+    ()
 
 
 type alias RouteParams =
@@ -47,6 +48,7 @@ route : RouteBuilder.StatefulRoute RouteParams Data ActionData Model Msg
 route =
     RouteBuilder.buildNoState { view = view }
         (RouteBuilder.serverRender { data = data, action = action, head = head })
+
 
 type alias Data =
     {}
@@ -83,17 +85,19 @@ view maybeUrl sharedModel app =
             (\renderHtmlUnpack -> Just renderHtmlUnpack.errors)
             app
             ()
-            (Form.toDynamicTransition "form" (form))
+            (Form.toDynamicTransition "form" form)
         ]
     }
 
 
 action :
     RouteParams
-    -> Server.Request.Parser 
-        (BackendTask.BackendTask FatalError.FatalError 
-            (Server.Response.Response ActionData ErrorPage.ErrorPage)
-        )
+    ->
+        Server.Request.Parser
+            (BackendTask.BackendTask
+                FatalError.FatalError
+                (Server.Response.Response ActionData ErrorPage.ErrorPage)
+            )
 action routeParams =
     Server.Request.map
         (\formData ->
@@ -108,7 +112,7 @@ action routeParams =
                             (Debug.toString parsedForm_1_1_0_1_0_0)
                         )
         )
-        (Server.Request.formData (formHandlers))
+        (Server.Request.formData formHandlers)
 
 
 errorsView :
@@ -180,10 +184,8 @@ type Action
 
 formHandlers : Form.ServerForms String Action
 formHandlers =
-    Form.initCombined Action (form)
+    Form.initCombined Action form
 
 
 type alias ParsedForm =
     { email : String }
-
-
