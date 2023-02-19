@@ -60,7 +60,12 @@ type alias ActionData =
 
 data :
     RouteParams
-    -> Server.Request.Parser (BackendTask.BackendTask FatalError.FatalError (Server.Response.Response Data ErrorPage.ErrorPage))
+    ->
+        Server.Request.Parser
+            (BackendTask.BackendTask
+                FatalError.FatalError
+                (Server.Response.Response Data ErrorPage.ErrorPage)
+            )
 data routeParams =
     Server.Request.succeed (BackendTask.succeed (Server.Response.render {}))
 
