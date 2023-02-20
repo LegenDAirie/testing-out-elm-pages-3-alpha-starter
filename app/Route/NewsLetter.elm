@@ -37,8 +37,12 @@ type alias RouteParams =
 
 route : RouteBuilder.StatefulRoute RouteParams Data ActionData Model Msg
 route =
-    RouteBuilder.buildNoState { view = view }
-        (RouteBuilder.serverRender { data = data, action = action, head = head })
+    RouteBuilder.serverRender
+        { data = data
+        , action = action
+        , head = head
+        }
+        |> RouteBuilder.buildNoState { view = view }
 
 
 type alias Data =
@@ -51,9 +55,16 @@ type alias ActionData =
 
 data :
     RouteParams
-    -> Server.Request.Parser (BackendTask.BackendTask FatalError.FatalError (Server.Response.Response Data ErrorPage.ErrorPage))
+    ->
+        Server.Request.Parser
+            (BackendTask.BackendTask
+                FatalError.FatalError
+                (Server.Response.Response Data ErrorPage.ErrorPage)
+            )
 data routeParams =
-    Server.Request.succeed (BackendTask.succeed (Server.Response.render {}))
+    Server.Response.render {}
+        |> BackendTask.succeed
+        |> Server.Request.succeed
 
 
 head : RouteBuilder.StaticPayload Data ActionData RouteParams -> List Head.Tag
@@ -67,11 +78,24 @@ view :
     -> RouteBuilder.StaticPayload Data ActionData RouteParams
     -> View.View (Pages.Msg.Msg Msg)
 view maybeUrl sharedModel app =
-    { title = "NewsLetter", body = [ Html.h2 [] [ Html.text "New Page" ] ] }
+    { title = "NewsLetter"
+    , body =
+        [ Html.h2
+            []
+            [ Html.text "New Page" ]
+        ]
+    }
 
 
 action :
     RouteParams
-    -> Server.Request.Parser (BackendTask.BackendTask FatalError.FatalError (Server.Response.Response ActionData ErrorPage.ErrorPage))
+    ->
+        Server.Request.Parser
+            (BackendTask.BackendTask
+                FatalError.FatalError
+                (Server.Response.Response ActionData ErrorPage.ErrorPage)
+            )
 action routeParams =
-    Server.Request.succeed (BackendTask.succeed (Server.Response.render {}))
+    Server.Response.render {}
+        |> BackendTask.succeed
+        |> Server.Request.succeed
