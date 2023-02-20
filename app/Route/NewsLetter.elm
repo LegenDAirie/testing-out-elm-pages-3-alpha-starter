@@ -10,6 +10,8 @@ import BackendTask
 import Effect
 import ErrorPage
 import FatalError
+import Form
+import Form.Validation
 import Head
 import Html
 import Pages.Msg
@@ -83,7 +85,39 @@ view maybeUrl sharedModel app =
         [ Html.h2
             []
             [ Html.text "New Page" ]
+        , formView app
         ]
+    }
+
+
+formView : RouteBuilder.StaticPayload Data ActionData RouteParams -> Html.Html msg
+formView app =
+    Form.toDynamicTransition "formview?" newsletterForm
+        |> Form.renderHtml [] (\_ -> Nothing) app ()
+
+
+newsletterForm :
+    Form.Form
+        error
+        { combine : Form.Validation.Validation error parsed field constraints
+        , view : Form.Context error data -> view
+        }
+        data
+newsletterForm =
+    Form.init what
+
+
+what :
+    { combine : Form.Validation.Validation error parsed field constraints
+    , view : Form.Context error data -> view
+    }
+what =
+    { combine = Form.Validation.global
+
+    -- Form.Validation.Validation error parsed field constraints
+    , view = 2
+
+    -- Context error data -> view
     }
 
 
