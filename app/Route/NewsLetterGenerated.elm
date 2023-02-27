@@ -184,28 +184,27 @@ form =
                         |> Form.Validation.andMap email
                 , view =
                     \formState ->
-                        []
+                        let
+                            fieldView label field =
+                                Html.div
+                                    []
+                                    [ Html.label
+                                        []
+                                        [ Html.text (label ++ " ")
+                                        , Form.FieldView.input [] field
+                                        , errorsView formState.errors field
+                                        ]
+                                    ]
+                        in
+                        [ fieldView "email" email
+                        , if formState.isTransitioning then
+                            Html.button
+                                [ Html.Attributes.disabled True ]
+                                [ Html.text "Submitting..." ]
 
-                -- let
-                --     fieldView label field =
-                --         Html.div
-                --             []
-                --             [ Html.label
-                --                 []
-                --                 [ Html.text (label ++ " ")
-                --                 , Form.FieldView.input [] field
-                --                 , errorsView formState.errors field
-                --                 ]
-                --             ]
-                -- in
-                -- [ fieldView "email" email
-                -- , if formState.isTransitioning then
-                --     Html.button
-                --         [ Html.Attributes.disabled True ]
-                --         [ Html.text "Submitting..." ]
-                --   else
-                --     Html.button [] [ Html.text "Submit" ]
-                -- ]
+                          else
+                            Html.button [] [ Html.text "Submit" ]
+                        ]
                 }
             )
         )
