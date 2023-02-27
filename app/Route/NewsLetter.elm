@@ -7,6 +7,7 @@ module Route.NewsLetter exposing (ActionData, Data, route, RouteParams, Msg, Mod
 -}
 
 import BackendTask
+import Css.Global
 import Effect
 import ErrorPage
 import FatalError
@@ -23,6 +24,7 @@ import RouteBuilder
 import Server.Request
 import Server.Response
 import Shared
+import Tailwind.Utilities
 import View
 
 
@@ -83,10 +85,12 @@ view :
 view maybeUrl sharedModel app =
     { title = "NewsLetter"
     , body =
-        [ Html.h2
-            []
-            [ Html.text "New Page" ]
-        , Form.renderHtml [] (\_ -> Nothing) app () finalForm
+        [ Html.div []
+            [ Html.h2
+                []
+                [ Html.text "New Page" ]
+            , Form.renderHtml [] (\_ -> Nothing) app () finalForm
+            ]
         ]
     }
 
