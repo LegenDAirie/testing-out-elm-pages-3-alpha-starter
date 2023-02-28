@@ -16,6 +16,7 @@ import Form.Field
 import Form.Validation
 import Head
 import Html
+import Html.Styled
 import Pages.Msg
 import Pages.PageUrl
 import Path
@@ -85,12 +86,14 @@ view :
 view maybeUrl sharedModel app =
     { title = "NewsLetter"
     , body =
-        [ Html.div []
-            [ Html.h2
-                []
-                [ Html.text "New Page" ]
-            , Form.renderHtml [] (\_ -> Nothing) app () finalForm
-            ]
+        [ Html.Styled.toUnstyled
+            (Html.Styled.div []
+                [ Html.Styled.h2
+                    []
+                    [ Html.Styled.text "New Page" ]
+                , Form.renderStyledHtml [] (\_ -> Nothing) app () finalForm
+                ]
+            )
         ]
     }
 
@@ -101,14 +104,14 @@ finalForm :
         (Form.Validation.Combined String ())
         data
         (Form.Context String data
-         -> List (Html.Html (Pages.Msg.Msg msg))
+         -> List (Html.Styled.Html (Pages.Msg.Msg msg))
         )
         msg
 finalForm =
     Form.toDynamicTransition "form" form
 
 
-form : Form.HtmlForm String () input msg
+form : Form.StyledHtmlForm String () input msg
 form =
     Form.init
         { combine = Form.Validation.succeed ()
