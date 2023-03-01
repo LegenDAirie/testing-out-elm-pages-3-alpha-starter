@@ -7,6 +7,7 @@ module Route.NewsLetter exposing (ActionData, Data, route, RouteParams, Msg, Mod
 -}
 
 import BackendTask
+import Css
 import Css.Global
 import Effect
 import ErrorPage
@@ -15,9 +16,8 @@ import Form
 import Form.Field
 import Form.Validation
 import Head
-import Html
-import Html.Styled
-import Html.Styled.Attributes
+import Html.Styled as Html
+import Html.Styled.Attributes as Attr
 import Pages.Msg
 import Pages.PageUrl
 import Path
@@ -26,8 +26,9 @@ import RouteBuilder
 import Server.Request
 import Server.Response
 import Shared
-import Tailwind.Theme
-import Tailwind.Utilities
+import Tailwind.Breakpoints as BP
+import Tailwind.Theme as TU
+import Tailwind.Utilities as TU
 import View
 
 
@@ -88,10 +89,10 @@ view :
 view maybeUrl sharedModel app =
     { title = "NewsLetter"
     , body =
-        [ Html.Styled.toUnstyled
-            (Html.Styled.div
+        [ Html.toUnstyled
+            (Html.div
                 []
-                [ Css.Global.global Tailwind.Utilities.globalStyles
+                [ Css.Global.global TU.globalStyles
                 , newsLetterCardView app
                 ]
             )
@@ -101,11 +102,25 @@ view maybeUrl sharedModel app =
 
 newsLetterCardView :
     RouteBuilder.StaticPayload Data ActionData RouteParams
-    -> Html.Styled.Html (Pages.Msg.Msg msg)
+    -> Html.Html (Pages.Msg.Msg msg)
 newsLetterCardView app =
-    Html.Styled.div
-        []
-        [ Form.renderStyledHtml [] (\_ -> Nothing) app () finalForm ]
+    Html.main_
+        [ Attr.css []
+        ]
+        [ Html.h1
+            [ Attr.css
+                [ BP.lg [ TU.text_8xl, TU.text_color TU.red_300 ]
+                , BP.md [ TU.text_6xl, TU.text_color TU.orange_300 ]
+                , BP.sm [ TU.text_5xl, TU.text_color TU.green_300 ]
+                , TU.text_2xl
+                ]
+            ]
+            [ Html.text "Subscribe!" ]
+        , Html.p
+            [ Attr.css [ TU.text_6xl ] ]
+            [ Html.text "Don't miss any of the action!" ]
+        , Form.renderStyledHtml [] (\_ -> Nothing) app () finalForm
+        ]
 
 
 finalForm :
@@ -114,7 +129,7 @@ finalForm :
         (Form.Validation.Combined String ())
         data
         (Form.Context String data
-         -> List (Html.Styled.Html (Pages.Msg.Msg msg))
+         -> List (Html.Html (Pages.Msg.Msg msg))
         )
         msg
 finalForm =
