@@ -87,8 +87,10 @@ view maybeUrl sharedModel app =
     { title = "NewsLetter"
     , body =
         [ Html.Styled.toUnstyled
-            (Html.Styled.div []
-                [ Html.Styled.h2
+            (Html.Styled.div
+                []
+                [ Css.Global.global Tailwind.Utilities.globalStyles
+                , Html.Styled.h2
                     []
                     [ Html.Styled.text "New Page" ]
                 , Form.renderStyledHtml [] (\_ -> Nothing) app () finalForm
