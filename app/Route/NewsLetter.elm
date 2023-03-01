@@ -17,6 +17,7 @@ import Form.Validation
 import Head
 import Html
 import Html.Styled
+import Html.Styled.Attributes
 import Pages.Msg
 import Pages.PageUrl
 import Path
@@ -25,6 +26,7 @@ import RouteBuilder
 import Server.Request
 import Server.Response
 import Shared
+import Tailwind.Theme
 import Tailwind.Utilities
 import View
 
@@ -90,14 +92,20 @@ view maybeUrl sharedModel app =
             (Html.Styled.div
                 []
                 [ Css.Global.global Tailwind.Utilities.globalStyles
-                , Html.Styled.h2
-                    []
-                    [ Html.Styled.text "New Page" ]
-                , Form.renderStyledHtml [] (\_ -> Nothing) app () finalForm
+                , newsLetterCardView app
                 ]
             )
         ]
     }
+
+
+newsLetterCardView :
+    RouteBuilder.StaticPayload Data ActionData RouteParams
+    -> Html.Styled.Html (Pages.Msg.Msg msg)
+newsLetterCardView app =
+    Html.Styled.div
+        []
+        [ Form.renderStyledHtml [] (\_ -> Nothing) app () finalForm ]
 
 
 finalForm :
