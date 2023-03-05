@@ -110,9 +110,10 @@ newsLetterCardView app =
         [ Html.h1
             [ Attr.css
                 [ BP.lg [ TU.text_8xl, TU.text_color TU.red_300 ]
-                , BP.md [ TU.text_6xl, TU.text_color TU.orange_300 ]
-                , BP.sm [ TU.text_5xl, TU.text_color TU.green_300 ]
+                , BP.md [ TU.text_6xl, TU.text_color TU.orange_300, TU.text_right ]
+                , BP.sm [ TU.text_5xl, TU.text_color TU.green_300, TU.text_left ]
                 , TU.text_2xl
+                , TU.text_center
                 ]
             ]
             [ Html.text "Subscribe!" ]
